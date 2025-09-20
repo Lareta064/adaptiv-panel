@@ -1,0 +1,315 @@
+/*video-widget*/
+
+.widget-hide {
+  display: none !important;
+}
+
+.video-widget {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  z-index: 15;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.video-widget>*,
+.video-widget>*:after,
+.video-widget>*:before {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.video-widget button,
+.video-widget input {
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  display: block;
+}
+
+.video-widget .video-widget__close {
+  width: 26px;
+  height: 26px;
+  display: block;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3e%3cpath fill-rule='evenodd' clip-rule='evenodd' d='M9.32563 8L15.5 1.82563L14.1744 0.5L8 6.67437L1.82563 0.5L0.5 1.82563L6.67437 8L0.5 14.1744L1.82563 15.5L8 9.32563L14.1744 15.5L15.5 14.1744L9.32563 8Z' fill='%23ffffff'/%3e%3c/svg%3e ");
+  background-position: center;
+  background-size: 10px;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  background-color: black;
+  border: 1px solid #e2e2e2;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.video-widget .video-widget__close:hover {
+  background-color: #2e2e2e;
+}
+
+/************************/
+
+.vw {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  width: 124px;
+  height: 189px;
+  border-radius: 16px;
+  border: 5px solid #cecece;
+  cursor: pointer;
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
+}
+
+.vw>*,
+.vw>*:after,
+.vw>*:before {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.vw video {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.vw iframe {
+  border-radius: 12px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #777;
+}
+
+.vw:hover {
+  -webkit-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  transform: scale(1.05);
+  border: 5px solid black;
+}
+
+.vw.vw--open {
+  width: 100%;
+  width: 630px;
+  height: 310px;
+}
+
+.vw.vw--open:hover {
+  -webkit-transform: scale(1);
+  -ms-transform: scale(1);
+  transform: scale(1);
+}
+
+/********vwyotube*********/
+
+.vwy-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 325px;
+  height: 190px;
+}
+
+.vwy-wrapper .vwy {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+  background-color: #2e2e2e;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.vwy-wrapper .vwy:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.vwy-wrapper .vwy__btn {
+  z-index: 2;
+  width: 80px;
+  height: 80px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.vwy-wrapper .vwy__btn img {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  -o-object-fit: contain;
+  object-fit: contain;
+  width: 40px;
+  height: 40px;
+}
+
+.vwy-wrapper .lds-dual-ring {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  position: relative;
+}
+
+.vwy-wrapper .lds-dual-ring:after {
+  content: " ";
+  display: block;
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #e9161f;
+  border-color: #e9161f transparent #e9161f transparent;
+  -webkit-animation: lds 1.5s linear infinite;
+  animation: lds 1.5s linear infinite;
+}
+
+.vwy-wrapper .lds-dual-ring:before {
+  content: " ";
+  display: block;
+  width: 70px;
+  height: 70px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #e9161f;
+  border-color: transparent #e9161f transparent #e9161f;
+  -webkit-animation: lds 2s linear infinite;
+  animation: lds 2s linear infinite;
+  -webkit-animation-delay: 1.2s;
+  animation-delay: 1.2s;
+}
+
+@-webkit-keyframes lds {
+  0% {
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0.5;
+  }
+
+  50% {
+    -webkit-transform: translate(-50%, -50%) rotate(180deg);
+    transform: translate(-50%, -50%) rotate(180deg);
+    opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes lds {
+  0% {
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0.5;
+  }
+
+  50% {
+    -webkit-transform: translate(-50%, -50%) rotate(180deg);
+    transform: translate(-50%, -50%) rotate(180deg);
+    opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
+    opacity: 0.5;
+  }
+}
+
+/***************vwyotube********************/
+
+.vw img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.vw iframe {
+  display: none;
+}
+
+.vw.vw--open img {
+  display: none;
+}
+
+.vw.vw--open iframe {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .video-widget {
+    left: 16px;
+    bottom: 30px;
+  }
+
+  .vw {
+    left: 16px;
+    bottom: 30px;
+  }
+
+  .vw.vw--open {
+    width: 335px;
+  }
+
+  .vwy-wrapper {
+    width: 200px;
+    height: 140px;
+  }
+}
